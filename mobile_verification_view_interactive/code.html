@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Whisper Relay - Verification</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#006b5f",
+                        "secondary": "#ffb3ad",
+                        "on-tertiary-container": "#0049a1",
+                        "tertiary-fixed-dim": "#adc6ff",
+                        "on-secondary-fixed-variant": "#930013",
+                        "primary-fixed-dim": "#3cddc7",
+                        "on-surface": "#dce1fb",
+                        "inverse-on-surface": "#2a3043",
+                        "surface-bright": "#33394c",
+                        "surface-container-low": "#151b2d",
+                        "surface-container": "#191f31",
+                        "on-tertiary-fixed-variant": "#004395",
+                        "on-primary-fixed": "#00201c",
+                        "on-primary-container": "#00574d",
+                        "on-secondary": "#68000a",
+                        "secondary-container": "#a40217",
+                        "on-primary-fixed-variant": "#005047",
+                        "on-tertiary": "#002e6a",
+                        "tertiary-fixed": "#d8e2ff",
+                        "outline-variant": "#3c4a46",
+                        "surface": "#0c1324",
+                        "tertiary": "#cbdaff",
+                        "primary": "#57f1db",
+                        "on-background": "#dce1fb",
+                        "background": "#0c1324",
+                        "outline": "#859490",
+                        "on-tertiary-fixed": "#001a42",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#62fae3",
+                        "secondary-fixed-dim": "#ffb3ad",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "surface-dim": "#0c1324",
+                        "surface-container-highest": "#2e3447",
+                        "surface-container-high": "#23293c",
+                        "inverse-surface": "#dce1fb",
+                        "on-error-container": "#ffdad6",
+                        "on-primary": "#003731",
+                        "on-surface-variant": "#bacac5",
+                        "surface-variant": "#2e3447",
+                        "surface-tint": "#3cddc7",
+                        "secondary-fixed": "#ffdad7",
+                        "tertiary-container": "#a0beff",
+                        "on-secondary-fixed": "#410004",
+                        "primary-container": "#2dd4bf",
+                        "on-secondary-container": "#ffaea8",
+                        "surface-container-lowest": "#070d1f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "panel-padding": "20px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "payload-code": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "payload-code": ["14px", { "lineHeight": "1.5", "letterSpacing": "0.05em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        /* Neumorphic Shadows */
+        .neumorphic-extruded {
+            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.8), -2px -2px 6px rgba(255, 255, 255, 0.05);
+        }
+        .neumorphic-recessed {
+            box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.8), inset -2px -2px 6px rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Glowing States */
+        .glow-cyan {
+            box-shadow: 0 0 12px rgba(87, 241, 219, 0.3), inset 2px 2px 5px rgba(0,0,0,0.5);
+            border-color: #57f1db;
+        }
+        .glow-red {
+            box-shadow: 0 0 15px rgba(255, 180, 171, 0.4);
+        }
+        .text-glow-cyan {
+            text-shadow: 0 0 8px rgba(87, 241, 219, 0.6);
+        }
+        .text-glow-red {
+            text-shadow: 0 0 8px rgba(255, 180, 171, 0.6);
+        }
+
+        /* Scanline Overlay */
+        .scanlines {
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+            background-size: 100% 4px;
+        }
+
+        /* Animations */
+        @keyframes pulse-cursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .cursor-pulse {
+            animation: pulse-cursor 1s infinite;
+        }
+        
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+            20%, 22%, 24%, 55% { opacity: 0.4; }
+        }
+        .animate-flicker {
+            animation: flicker 2s infinite;
+        }
+
+        @keyframes badge-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(87, 241, 219, 0.4); border-color: #57f1db; }
+            70% { box-shadow: 0 0 0 10px rgba(87, 241, 219, 0); border-color: transparent; }
+            100% { box-shadow: 0 0 0 0 rgba(87, 241, 219, 0); border-color: #57f1db; }
+        }
+        .animate-badge-pulse {
+            animation: badge-pulse 2s infinite;
+        }
+
+        @keyframes gentle-shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-2px); }
+            40% { transform: translateX(2px); }
+            60% { transform: translateX(-1px); }
+            80% { transform: translateX(1px); }
+        }
+        .animate-gentle-shake {
+            animation: gentle-shake 0.4s ease-in-out infinite;
+        }
+
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col items-center justify-center font-body-md">
+<!-- Mobile Constraint Wrapper for presentation -->
+<div class="w-full max-w-[420px] h-[850px] max-h-screen bg-surface border border-outline-variant/20 shadow-2xl relative overflow-hidden flex flex-col relative sm:rounded-xl">
+<!-- TopAppBar -->
+<header class="bg-surface top-0 sticky z-50 w-full border-b border-outline-variant/10 shadow-[inset_1px_1px_2px_rgba(255,255,255,0.05),_1px_1px_3px_rgba(0,0,0,0.5)] shadow-md flex justify-between items-center px-margin-mobile py-4">
+<div class="font-headline-md text-headline-md text-primary tracking-tighter uppercase">
+                The Whisper Relay
+            </div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer" data-icon="sensors">sensors</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer" data-icon="terminal">terminal</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer" data-icon="settings">settings</span>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 overflow-y-auto p-margin-mobile flex flex-col gap-8 pb-24 relative">
+<!-- Context Header -->
+<div class="flex flex-col gap-2">
+<h1 class="font-headline-md text-headline-md text-on-surface">Signature Auth</h1>
+<p class="font-payload-code text-payload-code text-on-surface-variant opacity-70">Awaiting visual confirmation of verification check.</p>
+</div>
+<!-- Verification Well (Recessed) -->
+<div class="neumorphic-recessed bg-surface-container rounded-lg p-panel-padding flex flex-col gap-4 border border-outline-variant/10">
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-outline">CHECK HASH (e_check)</span>
+<span class="material-symbols-outlined text-outline text-[16px]">fingerprint</span>
+</div>
+<div class="font-payload-code text-payload-code text-on-surface break-all tracking-wider leading-relaxed">
+                    0x7A9B<span class="text-primary-container">42F1</span>C8D3E6A<span class="text-primary-container">9B2</span>C4D7F1A8B3<span class="inline-block w-2 h-4 bg-primary align-middle ml-1 cursor-pulse"></span>
+</div>
+</div>
+<!-- State Toggle (Tactile Switch) -->
+<div class="flex flex-col gap-3">
+<span class="font-label-caps text-label-caps text-outline ml-1">SIMULATION MODE</span>
+<div class="flex bg-surface-container-low rounded-lg p-1 neumorphic-recessed border border-outline-variant/20">
+<button class="flex-1 py-3 px-4 font-label-caps text-label-caps rounded transition-all duration-200 neumorphic-recessed bg-surface border border-primary text-primary glow-cyan" id="btn-success" onclick="setState('success')">
+                        VALID
+                    </button>
+<button class="flex-1 py-3 px-4 font-label-caps text-label-caps rounded transition-all duration-200 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50" id="btn-attack" onclick="setState('attack')">
+                        TAMPER
+                    </button>
+</div>
+</div>
+<!-- Equation Display Area -->
+<div class="relative mt-2">
+<!-- Outer Frame -->
+<div class="absolute inset-0 bg-primary/5 blur-sm rounded-lg" id="equation-glow"></div>
+<div class="relative bg-surface border border-primary/40 shadow-[inset_3px_3px_10px_rgba(0,0,0,0.8),inset_-1px_-1px_3px_rgba(255,255,255,0.05)] rounded-lg h-48 overflow-hidden flex flex-col transition-colors duration-300" id="equation-panel">
+<!-- Scanline Overlay -->
+<div class="absolute inset-0 scanlines pointer-events-none opacity-50 z-10"></div>
+<!-- Top Bar of Panel -->
+<div class="bg-surface-container/80 border-b border-outline-variant/20 px-4 py-2 flex justify-between items-center z-20">
+<span class="font-label-caps text-label-caps text-outline">SCHNORR PROTOCOL v4.2</span>
+<div class="flex gap-1">
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+</div>
+</div>
+<!-- SUCCESS STATE CONTENT -->
+<div class="flex-1 flex flex-col items-center justify-center p-4 z-20 transition-opacity duration-300 w-full" id="state-success">
+<div class="neumorphic-extruded bg-surface-variant border border-primary/30 px-4 py-2 rounded-full mb-6 flex items-center gap-2 animate-badge-pulse glow-cyan">
+<span class="material-symbols-outlined text-primary text-[16px] fill" data-weight="fill">check_circle</span>
+<span class="font-label-caps text-label-caps text-primary text-glow-cyan tracking-widest">VERIFIED</span>
+</div>
+<div class="font-payload-code text-payload-code text-primary text-glow-cyan text-lg flex items-center justify-center gap-4 w-full">
+<span>g<sup>s</sup></span>
+<span class="text-outline">==</span>
+<span>r * y<sup>e_check</sup></span>
+</div>
+</div>
+<!-- ATTACK STATE CONTENT (Hidden by default) -->
+<div class="hidden flex-1 flex flex-col items-center justify-center z-20 transition-opacity duration-300 w-full" id="state-attack">
+<div class="bg-error w-full py-2 mb-6 flex items-center justify-center gap-2 glow-red border-y border-error-container shadow-[0_0_15px_rgba(255,180,171,0.5)]">
+<span class="material-symbols-outlined text-on-error text-[18px]">warning</span>
+<span class="font-label-caps text-label-caps text-on-error tracking-widest font-bold">TAMPER DETECTED</span>
+</div>
+<div class="font-payload-code text-payload-code text-error text-glow-red text-lg flex items-center justify-center gap-4 w-full animate-gentle-shake pb-4">
+<span>g<sup>s</sup></span>
+<span class="text-on-surface font-bold text-xl">!=</span>
+<span>r * y<sup>e_check</sup></span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest fixed bottom-0 w-full max-w-[420px] border-t border-primary/20 shadow-[0_-4px_12px_rgba(0,0,0,0.4)] flex justify-between items-center px-margin-mobile py-3 z-50">
+<div class="font-label-caps text-[10px] text-secondary opacity-80 uppercase tracking-widest">
+                Encryption Active
+            </div>
+<div class="flex gap-4 font-payload-code text-[11px] text-outline">
+<span class="hover:text-primary cursor-pointer transition-colors">System Logs</span>
+<span class="hover:text-primary cursor-pointer transition-colors">Support</span>
+</div>
+</footer>
+</div>
+<script>
+        function setState(state) {
+            const btnSuccess = document.getElementById('btn-success');
+            const btnAttack = document.getElementById('btn-attack');
+            const stateSuccess = document.getElementById('state-success');
+            const stateAttack = document.getElementById('state-attack');
+            const equationPanel = document.getElementById('equation-panel');
+            const equationGlow = document.getElementById('equation-glow');
+
+            // Reset buttons
+            btnSuccess.className = "flex-1 py-3 px-4 font-label-caps text-label-caps rounded transition-all duration-200 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50";
+            btnAttack.className = "flex-1 py-3 px-4 font-label-caps text-label-caps rounded transition-all duration-200 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/50";
+
+            if (state === 'success') {
+                // Activate Success Button
+                btnSuccess.className = "flex-1 py-3 px-4 font-label-caps text-label-caps rounded transition-all duration-200 neumorphic-recessed bg-surface border border-primary text-primary glow-cyan";
+                
+                // Show Success Content
+                stateSuccess.classList.remove('hidden');
+                stateAttack.classList.add('hidden');
+                
+                // Update Panel Styling
+                equationPanel.classList.remove('border-error/40');
+                equationPanel.classList.add('border-primary/40');
+                equationGlow.classList.remove('bg-error/10');
+                equationGlow.classList.add('bg-primary/5');
+
+            } else {
+                // Activate Attack Button
+                btnAttack.className = "flex-1 py-3 px-4 font-label-caps text-label-caps rounded transition-all duration-200 neumorphic-recessed bg-surface border border-error text-error glow-red";
+                
+                // Show Attack Content
+                stateSuccess.classList.add('hidden');
+                stateAttack.classList.remove('hidden');
+
+                // Update Panel Styling
+                equationPanel.classList.remove('border-primary/40');
+                equationPanel.classList.add('border-error/40');
+                equationGlow.classList.remove('bg-primary/5');
+                equationGlow.classList.add('bg-error/10');
+            }
+        }
+    </script>
+</body></html>
